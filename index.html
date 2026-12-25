@@ -50,7 +50,7 @@ canvas{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px
 </style>
 </head>
 <body>
-<header><h1>LEND PRUDENTLY QUIZ – Credit Judgement Test</h1><small>Companion to “Lend Prudently, Recover Wisely” · Author: Anil Sharma</small></header>
+<header><h1>LEND PRUDENTLY QUIZ – Credit Judgement Test</h1><small>Companion to “Lend Prudently, Recover Wisely”<br>Anil Sharma, Former General Manager, Central Bank of India</small></header>
 <main id="app"></main>
 <footer>Free learning quiz by Anil Sharma. Rules position as on 25 December 2026 — check current RBI Directions before sanction.</footer>
 <script>
@@ -205,7 +205,7 @@ function cert(){
   x.font='28px Georgia,serif';x.fillStyle='#333';x.fillText('completed the quiz “'+S.title+'” with',600,480);
   x.font='bold 48px Georgia,serif';x.fillStyle='#14365d';x.fillText(r.sc+' out of '+r.n+' ('+r.p+'%) · Grade '+r.gr[0],600,560);
   x.font='24px Georgia,serif';x.fillStyle='#333';x.fillText(new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}),600,630);
-  x.font='italic 22px Georgia,serif';x.fillText('A free learning quiz by Anil Sharma, companion to “Lend Prudently, Recover Wisely”',600,720);
+  x.font='italic 22px Georgia,serif';x.fillText('A free learning quiz by Anil Sharma, Former General Manager, Central Bank of India',600,720);
   x.font='18px Georgia,serif';x.fillText('Self-test certificate for learning only. Not an official qualification.',600,760);
   const url=c.toDataURL('image/png');
   document.getElementById('cw').innerHTML=`<img src="${url}" style="max-width:100%;border:1px solid #d5dbe5;border-radius:8px;margin-top:10px" alt="Certificate"><a class="btn primary" style="text-decoration:none;margin-top:10px" href="${url}" download="Lend-Prudently-Quiz-Certificate.png">Download certificate image</a><p class="note">On some phones, press and hold the image to save it.</p>`;
