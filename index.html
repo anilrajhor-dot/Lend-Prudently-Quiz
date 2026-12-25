@@ -115,7 +115,8 @@ function fbHead(q,ok){return ok?L('ok')+' '+L('whyOk'):L('no')+' '+L('right')+' 
 function fbText(q,ok){return (ok?'Correct. ':'Wrong. The correct answer is '+'ABCD'[q.ans]+'. '+q.opt[q.ans]+'. ')+q.expl}
 function speakQ(){say(qText(S.list[S.i]),L('q'))}
 function speakFb(){const q=S.list[S.i];const ok=S.ans[S.ans.length-1]===q.ans;say(fbText(q,ok),fbHead(q,ok))}
-function toggleAuto(){const st=store();st.auto=!st.auto;save(st);const b=document.getElementById('autoB');if(b)b.classList.toggle('on',!!st.auto);if(!st.auto)stopSpeak();else if(S.picked===null&&document.getElementById('opts'))speakQ()}
+function autoOn(){const a=store().auto;return a===undefined?true:!!a}
+function toggleAuto(){const st=store();st.auto=!autoOn();save(st);const b=document.getElementById('autoB');if(b)b.classList.toggle('on',autoOn());if(!autoOn())stopSpeak();else if(S.picked===null&&document.getElementById('opts'))speakQ()}
 function home(){
   const st=store();const wrong=(st.wrong||[]).filter(id=>BYID[id]);
   S={book:null,mode:null,list:[],i:0,ans:[],picked:null,title:''};
@@ -188,10 +189,10 @@ function show(){
   <div class="bar"><i style="width:${pct}%"></i></div>
   <div class="card"><div><span class="tag">Book ${q.ch<=105?'One':'Two'} · Ch ${q.ch}</span><span class="tag">${q.diff}</span>${q.dated?'<span class="tag d">Dated rule</span>':''}</div>
   <div class="q">${esc(q.stem)}</div>
-  <div class="spk"><button onclick="speakQ()">${L('listen')}</button><button onclick="stopSpeak()">${L('stop')}</button><button id="autoB" class="${store().auto?'on':''}" onclick="toggleAuto()">${L('auto')}</button></div><div id="toast" class="note"></div>
+  <div class="spk"><button onclick="speakQ()">${L('listen')}</button><button onclick="stopSpeak()">${L('stop')}</button><button id="autoB" class="${autoOn()?'on':''}" onclick="toggleAuto()">${L('auto')}</button></div><div id="toast" class="note"></div>
   <div id="opts">${q.opt.map((t,k)=>`<button class="opt" data-k="${k}" onclick="pick(${k})"><b>${'ABCD'[k]}</b><span>${esc(t)}</span></button>`).join('')}</div>
   <div id="fb"></div></div>`;
-  window.scrollTo(0,0);if(store().auto&&S.picked===null)speakQ();
+  window.scrollTo(0,0);if(autoOn()&&S.picked===null)speakQ();
 }
 function pick(k,re){
   if(S.picked!==null)return;S.picked=k;
@@ -203,7 +204,7 @@ function pick(k,re){
   <div class="spk"><button onclick="speakFb()">${L('listen')}</button><button onclick="stopSpeak()">${L('stop')}</button></div>
   <button class="btn primary" onclick="stopSpeak();next()">${lastq?L('see'):L('next')}</button>
   <button class="link" onclick="report('${q.id}')">Report wrong question (${q.id})</button>`;
-  if(!re&&store().auto)speakFb();
+  if(!re&&autoOn())speakFb();
   document.getElementById('fb').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function next(){stopSpeak();S.picked=null;S.i++;if(S.i>=S.list.length)result();else show()}
